@@ -49,7 +49,7 @@ public class driveToCoord extends LinearOpMode {
 
     private DcMotorEx intakemotor;
 
-    private CRServo turret;
+    private Servo turret;
 
     private DcMotorEx launcher;
 
@@ -393,7 +393,7 @@ public class driveToCoord extends LinearOpMode {
         FR = hardwareMap.get(DcMotorEx.class, "drive_front_right");
         intakemotor = hardwareMap.get(DcMotorEx.class, "intake");
         imu = hardwareMap.get(IMU.class, "imu");
-        turret = hardwareMap.get(CRServo.class, "turret");
+        turret = hardwareMap.get(Servo.class, "turret");
         launcher = hardwareMap.get(DcMotorEx.class, "flywheel");
 
         IMU.Parameters myIMUparameters = new IMU.Parameters(
@@ -456,7 +456,17 @@ public class driveToCoord extends LinearOpMode {
                 //update all variables
                 while (!drivenToGoal) {
                     driveToCoords(360, 180, 360, 150);
+                    telemetry.addData("xyz: ", robotOrientation);
+                    telemetry.addData("usableYaw ", robotOrientation.getYaw());
+                    telemetry.addData("averageTickCount: ", tickAverage);
+                    telemetry.addData("goalFieldHeading ", goalHeading);
+                    telemetry.addData("usable, ", reverseConvert(robotOrientation.getYaw()));
+                    telemetry.addData("targetTicks ",  tickGoal);
+                    telemetry.addData("tickAverage ", tickAverage);
+                    telemetry.addData("ticksAtStart ", ticksAtStart);
+                    telemetry.update();
                 }
+                drivenToGoal = false; //set to false for future instances of metod
 
                 robotOrientation = imu.getRobotYawPitchRollAngles();
                 yaw = robotOrientation.getYaw(AngleUnit.DEGREES);
