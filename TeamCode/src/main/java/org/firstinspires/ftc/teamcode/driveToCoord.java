@@ -136,17 +136,17 @@ public class driveToCoord extends LinearOpMode {
     //used to convert the values we are using to the ones the yaw will output and the reverse
     //we use one that goes from 0 to 360 ccw. yaw is 180 to -180 ccw
 
-    public double reverseConvert(double practicalAngle){
+    public double reverseConvert(double yawAngle){
         double returnDouble = 0;
-        if (practicalAngle >= -90 && practicalAngle <= 180) {
-            returnDouble = practicalAngle + 90;
+        if (yawAngle >= -90 && yawAngle <= 180) {
+            returnDouble = yawAngle + 90;
         }
-        else if (practicalAngle < -90 && practicalAngle >= -180) {
-            returnDouble = practicalAngle + 450;
+        else if (yawAngle < -90 && yawAngle >= -180) {
+            returnDouble = yawAngle + 450;
         }
         return returnDouble;
     }
-    //reverse. converts yaw values into practical, usable values.
+    //reverse. converts yaw values into practical, usable values. ^ the methods are organized weirdly
     public double convertAngle(double yawf) {
         return yawf + 180;
     }

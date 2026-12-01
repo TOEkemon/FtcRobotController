@@ -91,7 +91,7 @@ public class bioTeleOp extends LinearOpMode {
                 double frontRightPow = (y - x - rx) / denominator;
                 double backRightPow = (y + x - rx) / denominator;
 
-                double power = gamepad1.right_stick_y;
+                double power = gamepad2.right_stick_y;
 
                 FL.setPower(frontLeftPow);
                 FR.setPower(frontRightPow);
@@ -99,21 +99,21 @@ public class bioTeleOp extends LinearOpMode {
                 BR.setPower(backRightPow);
 
 
-                if (gamepad1.rightTriggerWasPressed()) {
+                if (gamepad2.rightTriggerWasPressed()) {
                     intakemotor.setPower(1);
                 }
-                if (gamepad1.leftTriggerWasPressed()) {
+                if (gamepad2.leftTriggerWasPressed()) {
                     intakemotor.setPower(-1);
                 }
-                if (gamepad1.rightTriggerWasReleased() || gamepad1.leftTriggerWasReleased()) {
+                if (gamepad2.rightTriggerWasReleased() || gamepad2.leftTriggerWasReleased()) {
                     intakemotor.setPower(0);
                 }
 
-                if (gamepad1.dpadLeftWasPressed()) {
+                if (gamepad2.dpadLeftWasPressed()) {
                 turret.setPosition(currentTurret + .05);
                 currentTurret += .05;
                 }
-                if (gamepad1.dpadRightWasPressed()) {
+                if (gamepad2.dpadRightWasPressed()) {
                 turret.setPosition(currentTurret - .05);
                 currentTurret -= .05;
                 }
@@ -121,11 +121,11 @@ public class bioTeleOp extends LinearOpMode {
                 //    turret.setPower(0);
                 //}
 
-                if (gamepad1.rightBumperWasPressed()) {
+                if (gamepad2.rightBumperWasPressed()) {
                     launcher.setPower(power);
 
                 }
-                if (gamepad1.rightBumperWasReleased()) {
+                if (gamepad2.rightBumperWasReleased()) {
                     launcher.setPower(0);
 
                 }
@@ -135,13 +135,13 @@ public class bioTeleOp extends LinearOpMode {
                 //if (gamepad1.leftBumperWasReleased()) {
                     //launcher.setPower(0);
                 //}
-                if (gamepad1.aWasPressed()) {
+                if (gamepad2.aWasPressed()) {
                     ramp.setPower(1);
                 }
-                if (gamepad1.bWasPressed()) {
+                if (gamepad2.bWasPressed()) {
                     ramp.setPower(-1);
                 }
-                if (gamepad1.aWasReleased() || gamepad1.bWasReleased()) {
+                if (gamepad2.aWasReleased() || gamepad2.bWasReleased()) {
                     ramp.setPower(0);
                 }
                 
