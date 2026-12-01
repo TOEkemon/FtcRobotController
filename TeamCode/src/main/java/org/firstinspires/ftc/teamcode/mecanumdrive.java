@@ -1,4 +1,4 @@
-
+/*
  package org.firstinspires.ftc.teamcode;
 
 import com.acmerobotics.roadrunner.DualNum;
@@ -89,7 +89,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
           localizer = new DriveLocalizer(startPose);
       }
 
-      /** TeleOp: normalized powers (-1..1). x = forward, y = LEFT, heading = CCW. */
+      /** TeleOp: normalized powers (-1..1). x = forward, y = LEFT, heading = CCW.
       public void setDrivePowers(PoseVelocity2d powers) {
           // Track width 1 => same math as your manual mixing, just done by RR
           MecanumKinematics.WheelVelocities<Time> w =
@@ -104,14 +104,14 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
           rightFront.setPower(w.rightFront.value() / max);
       }
 
-      /** Field-centric TeleOp. Call localizer.update() every loop first. */
+      /** Field-centric TeleOp. Call localizer.update() every loop first.
       public void driveFieldRelative(double forward, double left, double turn) {
           Rotation2d heading = localizer.getPose().heading;
           Vector2d robotVec = heading.inverse().times(new Vector2d(forward, left));
           setDrivePowers(new PoseVelocity2d(robotVec, turn));
       }
 
-      /** Real units (in/s, rad/s) -> kinematics -> feedforward volts -> power. */
+      /** Real units (in/s, rad/s) -> kinematics -> feedforward volts -> power.
       public void setDriveVelocity(PoseVelocity2d vel) {
           MecanumKinematics.WheelVelocities<Time> w =
                   kinematics.inverse(PoseVelocity2dDual.constant(vel, 2)); // 2 = vel + accel(0)
@@ -152,7 +152,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
           public Pose2d getPose() { return pose; }
           public void setPose(Pose2d p) { pose = p; }
 
-          /** Call once per loop. Returns robot velocity. */
+          /** Call once per loop. Returns robot velocity.
           public PoseVelocity2d update() {
               PositionVelocityPair lf = leftFront.getPositionAndVelocity();
               PositionVelocityPair lb = leftBack.getPositionAndVelocity();
@@ -190,3 +190,4 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
           }
       }
   }
+*/
