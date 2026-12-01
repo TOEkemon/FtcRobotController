@@ -16,6 +16,7 @@ public class throughBoreTest extends LinearOpMode {
         if (opModeIsActive()) {
             while (opModeIsActive()) {
                 telemetry.addData("encoder position", encoder.getCurrentPosition());
+                telemetry.update();
             }
         }
     }
