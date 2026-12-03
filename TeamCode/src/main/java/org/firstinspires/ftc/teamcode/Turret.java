@@ -2,7 +2,7 @@ import com.arcrobotics.ftclib.command.SubsystemBase;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.arcrobotics.ftclib.geometry.Pose2d;
-import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.CrServo;
 import com.arcrobotics.ftclib.geometry.Rotation2d;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -13,7 +13,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class Turret extends SubsystemBase {
 
-    private DcMotorEx turretMotor;
+    private CrServo turretServo;
     private double turretPosition;
     private double turretAngle;
     private double turretSpeed;
@@ -42,9 +42,9 @@ public class Turret extends SubsystemBase {
         turretMaxAngle = 180.0;
         turretMinAngle = 0.0;
 
-        turretMotor.setDirection(DcMotorSimple.Direction.FORWARD);
-        turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
-        turretMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        turretServo.setDirection(DcMotorSimple.Direction.FORWARD);
+        turretServo.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        turretServo.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
 
@@ -122,14 +122,14 @@ public class Turret extends SubsystemBase {
 
 
     public void resetEncoder() {
-        turretMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        turretMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        turretServo.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turretServo.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         targetAngle = 0.0;
 
     }
 
     public void stopTurret() {
-        turretMotor.setPower(0.0);
+        turretServo.setPower(0.0);
     }
 
 } 
