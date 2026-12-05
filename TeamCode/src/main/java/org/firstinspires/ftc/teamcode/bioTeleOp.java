@@ -129,14 +129,14 @@ public class bioTeleOp extends LinearOpMode {
                     //turret.setTargetPosition(currentTurret - 240);
                     //currentTurret += 240;
                     //turret.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    turret.setPower(.15);
+                    turret.setPower(.25);
 
                 }
                 if (gamepad2.dpadRightWasPressed()) {
                     //turret.setTargetPosition(currentTurret + 240);
                     //currentTurret += 240;
                     //turret.setMode(DcMotor.RunMode.RUN_TO_POSITION);
-                    turret.setPower(-.15);
+                    turret.setPower(-.25);
 
                 }
                 if (gamepad2.dpadLeftWasReleased() || gamepad2.dpadRightWasReleased()) {
