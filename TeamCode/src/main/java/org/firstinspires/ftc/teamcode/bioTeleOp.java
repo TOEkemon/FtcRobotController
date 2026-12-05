@@ -16,6 +16,18 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.configuration.ServoFlavor;
 import com.qualcomm.robotcore.hardware.configuration.annotations.ServoType;
 
+/*
+gamepad1:
+left stick for directional driving, right for pivoting
+
+gamepad2:
+right/left bumper = intake
+dpad left/right = turret
+left trigger - right trigger = shooter power
+a/b = ramp motor
+x = stop shooter
+ */
+
 
 @TeleOp(name="bioTeleOp")
 public class bioTeleOp extends LinearOpMode {
@@ -26,7 +38,8 @@ public class bioTeleOp extends LinearOpMode {
     private DcMotorEx FR;
     private DcMotorEx ramp;
 
-    private DcMotor turret;
+    private DcMotor turret; //2.75 rotations per full rotation of turret gear. 979.75625 per quarter rotation
+    //1425.1 pulses per revolution 3919.025 pulses per full rottaion of turret gesr
 
 
 
@@ -67,12 +80,15 @@ public class bioTeleOp extends LinearOpMode {
         //BR.setDirection(REVERSE);
         //FR.setDirection(REVERSE);
 
+        turret.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        turret.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+
 
         waitForStart();
         if (opModeIsActive()) {
             while (opModeIsActive()) {
                 //for turret
-                double currentTurret = 0;
+                int currentTurret = 0;
 
 
 
@@ -91,7 +107,7 @@ public class bioTeleOp extends LinearOpMode {
                 double frontRightPow = (y - x - rx) / denominator;
                 double backRightPow = (y + x - rx) / denominator;
 
-                double power = gamepad2.right_stick_y;
+                launcher.setPower(gamepad2.left_trigger - gamepad2.right_trigger);
 
                 FL.setPower(frontLeftPow);
                 FR.setPower(frontRightPow);
@@ -99,33 +115,35 @@ public class bioTeleOp extends LinearOpMode {
                 BR.setPower(backRightPow);
 
 
-                if (gamepad2.rightTriggerWasPressed()) {
+                if (gamepad2.rightBumperWasPressed()) {
                     intakemotor.setPower(1);
                 }
-                if (gamepad2.leftTriggerWasPressed()) {
+                if (gamepad2.leftBumperWasPressed()) {
                     intakemotor.setPower(-1);
                 }
-                if (gamepad2.rightTriggerWasReleased() || gamepad2.leftTriggerWasReleased()) {
+                if (gamepad2.rightBumperWasReleased() || gamepad2.leftBumperWasReleased()) {
                     intakemotor.setPower(0);
                 }
 
                 if (gamepad2.dpadLeftWasPressed()) {
-                turret.setPower(.15);
+                    //turret.setTargetPosition(currentTurret - 240);
+                    //currentTurret += 240;
+                    //turret.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                    turret.setPower(.15);
 
                 }
                 if (gamepad2.dpadRightWasPressed()) {
-                turret.setPower(-.15);
+                    //turret.setTargetPosition(currentTurret + 240);
+                    //currentTurret += 240;
+                    //turret.setMode(DcMotor.RunMode.RUN_TO_POSITION);
+                    turret.setPower(-.15);
 
                 }
-                if (gamepad1.dpadLeftWasReleased() || gamepad1.dpadRightWasReleased()) {
+                if (gamepad2.dpadLeftWasReleased() || gamepad2.dpadRightWasReleased()) {
                     turret.setPower(0);
                 }
 
-                if (gamepad2.rightBumperWasPressed()) {
-                    launcher.setPower(power);
-
-                }
-                if (gamepad2.rightBumperWasReleased()) {
+                if (gamepad2.xWasPressed()) {
                     launcher.setPower(0);
 
                 }
@@ -146,7 +164,8 @@ public class bioTeleOp extends LinearOpMode {
                 }
                 
                 // timing of the controls; seamless connection
-                telemetry.addData("launcher", power);
+                telemetry.addData("launcher", gamepad2.left_trigger - gamepad2.right_trigger);
+                telemetry.addData("turret", turret.getCurrentPosition());
                 telemetry.update();
 
 

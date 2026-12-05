@@ -57,10 +57,10 @@ public class dumbAuto extends LinearOpMode {
             while (opModeIsActive()) {
 
 
-                BL.setTargetPosition(300); //short distance for 1 point
-                FL.setTargetPosition(300);
-                BR.setTargetPosition(300);
-                FR.setTargetPosition(300);
+                BL.setTargetPosition(500); //short distance for 1 point
+                FL.setTargetPosition(500);
+                BR.setTargetPosition(500);
+                FR.setTargetPosition(500);
 
                 BL.setMode(DcMotor.RunMode.RUN_TO_POSITION);
                 FL.setMode(DcMotor.RunMode.RUN_TO_POSITION);
