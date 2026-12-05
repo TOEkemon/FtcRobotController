@@ -107,7 +107,7 @@ public class bioTeleOp extends LinearOpMode {
                 double frontRightPow = (y - x - rx) / denominator;
                 double backRightPow = (y + x - rx) / denominator;
 
-                launcher.setPower(.5*(gamepad2.left_trigger - gamepad2.right_trigger));
+                launcher.setPower(-(.5*(gamepad2.left_trigger - gamepad2.right_trigger)));
 
                 FL.setPower(frontLeftPow);
                 FR.setPower(frontRightPow);
