@@ -26,7 +26,7 @@ public class bioTeleOp extends LinearOpMode {
     private DcMotorEx FR;
     private DcMotorEx ramp;
 
-    private Servo turret;
+    private DcMotor turret;
 
 
 
@@ -53,7 +53,7 @@ public class bioTeleOp extends LinearOpMode {
         FR = hardwareMap.get(DcMotorEx.class, "drive_front_right");
         intakemotor = hardwareMap.get(DcMotorEx.class, "intake");
         //CRservo fro continuous rotation
-        turret = hardwareMap.get(Servo.class, "turret");
+        turret = hardwareMap.get(DcMotor.class, "turret");
         launcher = hardwareMap.get(DcMotorEx.class, "flywheel" );
         ramp = hardwareMap.get(DcMotorEx.class, "ramp");
 
@@ -110,16 +110,16 @@ public class bioTeleOp extends LinearOpMode {
                 }
 
                 if (gamepad2.dpadLeftWasPressed()) {
-                turret.setPosition(currentTurret + .05);
-                currentTurret += .05;
+                turret.setPower(.15);
+
                 }
                 if (gamepad2.dpadRightWasPressed()) {
-                turret.setPosition(currentTurret - .05);
-                currentTurret -= .05;
+                turret.setPower(-.15);
+
                 }
-                //if (gamepad1.dpadLeftWasReleased() || gamepad1.dpadRightWasReleased()) {
-                //    turret.setPower(0);
-                //}
+                if (gamepad1.dpadLeftWasReleased() || gamepad1.dpadRightWasReleased()) {
+                    turret.setPower(0);
+                }
 
                 if (gamepad2.rightBumperWasPressed()) {
                     launcher.setPower(power);

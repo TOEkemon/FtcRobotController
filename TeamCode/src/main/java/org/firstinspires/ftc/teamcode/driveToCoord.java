@@ -49,7 +49,7 @@ public class driveToCoord extends LinearOpMode {
 
     private DcMotorEx intakemotor;
 
-    private Servo turret;
+    //private DcMotor turret;
 
     private DcMotorEx launcher;
 
@@ -393,7 +393,7 @@ public class driveToCoord extends LinearOpMode {
         FR = hardwareMap.get(DcMotorEx.class, "drive_front_right");
         intakemotor = hardwareMap.get(DcMotorEx.class, "intake");
         imu = hardwareMap.get(IMU.class, "imu");
-        turret = hardwareMap.get(Servo.class, "turret");
+        //turret = hardwareMap.get(Servo.class, "turret");
         launcher = hardwareMap.get(DcMotorEx.class, "flywheel");
 
         IMU.Parameters myIMUparameters = new IMU.Parameters(
